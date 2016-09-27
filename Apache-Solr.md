@@ -5,7 +5,8 @@
 solr create_core -c <core name>
 ```
 
-## Changing a field type
+## Changing field types
+### Change AcccessionNumber
 ```
 curl -X POST -H 'Content-type:application/json' --data-binary '{
   "replace-field":{
@@ -14,7 +15,19 @@ curl -X POST -H 'Content-type:application/json' --data-binary '{
      "stored":true }
 }' http://localhost:8983/solr/pacs/schema
 ```
+### Change StudyID
+```
+curl -X POST -H 'Content-type:application/json' --data-binary '{
+  "replace-field":{
+     "name":"StudyID",
+     "type":"strings"}
+}' http://localhost:8983/solr/pacs/schema
+```
 
+## Uploading CSV to Solr
+```
+curl "http://localhost:8983/solr/pacs/update/csv?stream.file=/Users/pacs/pacs_crawler_test_data/query2010.csv&separator=;&stream.contentType=text/plain;charset=utf-8"
+```
 ##FAQ  
 
 Q: After update the document is not found  
