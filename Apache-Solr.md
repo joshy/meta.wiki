@@ -1,6 +1,7 @@
 ##Setup & Installation
 
 ## Creating a core
+Run this on the computer where Solr is installed
 ```
 solr create_core -c <core name>
 ```
