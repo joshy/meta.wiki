@@ -39,3 +39,9 @@ curl "http://localhost:8983/solr/pacs/update/csv?stream.file=/Users/pacs/pacs_cr
 
 Q: After update the document is not found  
 A: If updating use commitWithin=1000 to ensure that the document is then indexed
+
+Example:
+```
+curl "http://localhost:8983/solr/update/extract?literal.id=123&commitWithin=10000"
+       -H "Content-Type: application/pdf" --data-binary @file.pdf
+```
