@@ -45,3 +45,9 @@ Example:
 curl "http://localhost:8983/solr/update/extract?literal.id=123&commitWithin=10000"
        -H "Content-Type: application/pdf" --data-binary @file.pdf
 ```
+
+Q: Delete all documents in a core
+A: Run this command in the browser
+```
+http://localhost:8983/solr/<core name>/update?stream.body=<delete><query>*:*</query></delete>
+```
