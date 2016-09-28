@@ -1,5 +1,7 @@
 #Setup & Installation
 
+Follow instructions on https://cwiki.apache.org/confluence/display/solr/Installing+Solr
+
 ## Creating a core
 Run this on the computer where Solr is installed
 ```
