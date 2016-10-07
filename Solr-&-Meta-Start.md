@@ -2,10 +2,8 @@
 ## Launch Meta Interface to PacsCrawler
 
 ``` 
-cd /Users/pacs/meta
-
-
-MC526512:meta pacs$ python runserver.py
+/usr/local/bin/solr restart
+python /Users/pacs/meta/runserver.py
 ```
 
 
