@@ -1,0 +1,2 @@
+* To search for phrases those needs to be put in "". For example search for lorem ipsum would be "lorem ipsum"
+* Multiple values are supported out of the box. For example accession number can be entered like: 123 124 125
