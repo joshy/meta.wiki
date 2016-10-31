@@ -14,23 +14,69 @@ solr create_core -c <core name>
 http://localhost:8983/solr/pacs/schema/fields/StudyDate
 ```
 
-## Changing field types
-### Change AcccessionNumber
+## Changing Schema
+### Add all fields
 ```
 curl -X POST -H 'Content-type:application/json' --data-binary '{
-  "replace-field":{
+  "add-field":[{
      "name":"AccessionNumber",
      "type":"strings",
-     "stored":true }
-}' http://localhost:8983/solr/pacs/schema
-```
-### Change StudyID
-```
-curl -X POST -H 'Content-type:application/json' --data-binary '{
-  "replace-field":{
+     "docValues":true },
+  {
+     "name":"BodyPartExamined",
+     "type":"strings",
+     "docValues":true },
+  {
+     "name":"InstitutionName",
+     "type":"strings",
+     "docValues":true },
+  {
+     "name":"Modality",
+     "type":"strings",
+     "docValues":true },
+{
+     "name":"PatientBirthDate",
+     "type":"tlongs"},
+{
+     "name":"PatientID",
+     "type":"strings",
+     "docValues":true },
+{
+     "name":"PatientName",
+     "type":"strings",
+     "docValues":true },
+{
+     "name":"PatientSex",
+     "type":"strings",
+     "docValues":true },
+{
+     "name":"ReferringPhysicianName",
+     "type":"strings",
+     "docValues":true },
+{
+     "name":"SeriesDescription",
+     "type":"strings",
+     "docValues":true },
+{
+     "name":"SeriesInstanceUID",
+     "type":"strings",
+     "docValues":true },
+{
+     "name":"StudyDate",
+     "type":"tlongs" },
+{
+     "name":"StudyDescription",
+     "type":"strings",
+     "docValues":true },
+{
      "name":"StudyID",
-     "type":"strings"}
-}' http://localhost:8983/solr/pacs/schema
+     "type":"strings",
+     "docValues":true },
+   {
+     "name":"StudyInstanceUID",
+     "type":"strings",
+     "docValues":true }]
+}' http://localhost:8983/solr/exp/schema
 ```
 
 ## Uploading CSV to Solr
