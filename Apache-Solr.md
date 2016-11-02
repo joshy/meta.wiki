@@ -81,7 +81,17 @@ curl -X POST -H 'Content-type:application/json' --data-binary '{
      "type":"strings",
      "multiValued":"false",
      "docValues":true },
-{
+   {
+     "name":"StudyID",
+     "type":"strings",
+     "multiValued":"false",
+     "docValues":true },
+   { 
+     "name":"InstanceAvailability",
+     "type":"strings",
+     "multiValued":"false",
+     "docValues":true },
+   {
      "name":"StudyID",
      "type":"strings",
      "multiValued":"false",
