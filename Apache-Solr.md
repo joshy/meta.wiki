@@ -91,12 +91,12 @@ curl -X POST -H 'Content-type:application/json' --data-binary '{
      "type":"strings",
      "multiValued":"false",
      "docValues":true }]
-}' http://localhost:8983/solr/exp/schema
+}' http://localhost:8983/solr/<schema>/schema
 ```
 
 ## Uploading CSV to Solr
 ```
-curl "http://localhost:8983/solr/pacs/update/csv?stream.file=/Users/pacs/pacs_crawler_test_data/query2010.csv&separator=;&stream.contentType=text/plain;charset=utf-8"
+curl "http://localhost:8983/solr/pacs/update/csv?stream.file=/Users/pacs/pacs_crawler/data/query2010.csv&separator=;&stream.contentType=text/plain;charset=utf-8"
 ```
 #FAQ  
 
