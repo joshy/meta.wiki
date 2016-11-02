@@ -92,7 +92,7 @@ curl -X POST -H 'Content-type:application/json' --data-binary '{
      "multiValued":"false",
      "docValues":true },
    {
-     "name":"StudyID",
+     "name":"SeriesNumber",
      "type":"strings",
      "multiValued":"false",
      "docValues":true },
