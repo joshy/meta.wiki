@@ -1,6 +1,7 @@
 # Configuration
 The following files where created to enable autostart on polarbear
 ```
+nginx.plist
 org.usb.solr.plist
 org.usb.pacscrawler.plist
 ```
