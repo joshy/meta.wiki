@@ -2,7 +2,7 @@
 
 ## Purpose
 This web application lets the user search through a PACS meta data. The data 
-needs to be stored on a Apache Solr instance.
+needs to be stored on a Apache Solr instance. The necessary steps for Apache Solr is documented here: https://github.com/irrwitz/meta/wiki/Apache-Solr
 
 
 ## Running the application
