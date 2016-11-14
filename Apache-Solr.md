@@ -2,16 +2,17 @@
 
 Follow instructions on https://cwiki.apache.org/confluence/display/solr/Installing+Solr
 
-## Creating a core
+## Creating/deleting a core
 Run this on the computer where Solr is installed
 ```
-solr create_core -c <core name>
+solr create -c <core name>
+solr delete -c <core name>
 ```
 
 # Schema
 ## Get field information
 ```
-http://localhost:8983/solr/pacs/schema/fields/StudyDate
+http://localhost:8983/solr/<core name>/schema/fields/StudyDate
 ```
 
 ## Changing Schema
