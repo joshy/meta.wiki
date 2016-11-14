@@ -1,3 +1,8 @@
+# Overview
+
+![Components](https://github.com/irrwitz/meta/blob/master/docs/Architecture.png)
+
+
 # Configuration
 The following files where created to enable autostart on polarbear
 ```
