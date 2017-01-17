@@ -18,5 +18,39 @@ wget http://mirror.easyname.ch/apache/lucene/solr/6.3.0/solr-6.3.0.tgz
 tar xzf solr-6.0.1.tgz solr-6.0.1/bin/install_solr_service.sh --strip-components=2
 sudo ./install_solr_service.sh solr-6.0.1.tgz
 service solr status
+```
 
+# Install meta
+Location is /var/www/meta
+Systemd service is on `/etc/systemd/system/meta.service`
+
+```meta.service
+[Unit]
+Description=uWSGI instance to meta aka pacscrawler
+After=network.target
+
+[Service]
+User=cyriacj
+Group=www-data
+WorkingDirectory=/var/www/meta
+ExecStart=/usr/bin/uwsgi --ini /etc/uwsgi/apps-enabled/meta.ini
+
+[Install]
+WantedBy=multi-user.target
+```
+
+uwsgi is running, config file is on `/etc/uwsgi/apps-available` with link to `/etc/uwsgi/apps-enabled`
+```meta.ini
+[uwsgi]
+socket = /var/www/meta/meta.sock
+chown-socket = cyriacj:www-data
+chmod-socket = 664
+cheaper = 2
+plugins=python3
+module = meta.app:app
+
+master = true
+processes = 5
+vacuum = true
+die-on-term = true
 ```
