@@ -6,6 +6,7 @@ sudo service meta restart
 #Install location
 Installed on `/var/www/meta`
 
+# Download location
 Files are downloaded to `/var/www/meta/image_data`
 
 
