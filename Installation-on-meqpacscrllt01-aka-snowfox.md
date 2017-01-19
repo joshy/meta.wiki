@@ -3,6 +3,9 @@
 sudo service meta restart
 ```
 
+#Install location
+Installed on /var/www/meta
+
 # Install java
 ```bash
 sudo add-apt-repository ppa:webupd8team/java 
