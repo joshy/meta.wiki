@@ -1,15 +1,3 @@
-# Restart meta
-```
-sudo service meta restart
-```
-
-#Install location
-Installed on `/var/www/meta`
-
-# Download location
-Files are downloaded to `/var/www/meta/image_data`
-
-
 # Install java
 ```bash
 sudo add-apt-repository ppa:webupd8team/java 
