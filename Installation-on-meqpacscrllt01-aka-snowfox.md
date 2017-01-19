@@ -1,3 +1,8 @@
+# Restart meta
+```
+sudo service meta restart
+```
+
 # Install java
 ```bash
 sudo add-apt-repository ppa:webupd8team/java 
