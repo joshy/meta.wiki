@@ -4,7 +4,9 @@ sudo service meta restart
 ```
 
 #Install location
-Installed on /var/www/meta
+Installed on `/var/www/meta`
+Files are downloaded to `/var/www/meta/image_data`
+
 
 # Install java
 ```bash
