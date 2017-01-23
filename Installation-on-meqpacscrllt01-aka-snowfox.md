@@ -38,6 +38,12 @@ ExecStart=/usr/bin/uwsgi --ini /etc/uwsgi/apps-enabled/meta.ini
 [Install]
 WantedBy=multi-user.target
 ```
+After that it needs to be installed
+```
+sudo systemctl start myproject
+sudo systemctl enable myproject
+```
+
 
 uwsgi is running, config file is on `/etc/uwsgi/apps-available` with link to `/etc/uwsgi/apps-enabled`
 ```meta.ini
