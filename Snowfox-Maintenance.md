@@ -3,14 +3,11 @@
 sudo service meta restart
 ```
 
-#Install location
+# Install location
 Installed on `/var/www/meta`
 
 # Download location
 Files are downloaded to `/var/www/meta/image_data`
-
-# View logs
-sudo journalctl -u meta | less
 
 # Restart nginx
 ```
@@ -21,3 +18,11 @@ sudo service nginx restart
 ```
 sudo service solr restart
 ```
+
+# Restart repo (Report server)
+```
+sudo service repo restart
+```
+
+# View logs
+sudo journalctl -u meta | less
