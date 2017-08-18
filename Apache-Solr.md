@@ -1,4 +1,4 @@
-#Setup & Installation
+# Setup & Installation
 
 Follow instructions on https://cwiki.apache.org/confluence/display/solr/Installing+Solr
 
@@ -18,7 +18,7 @@ Follow section in the README
 curl "http://localhost:8983/solr/pacs/update/json?stream.file=/Users/pacs/pacs_crawler/data/data-2017-01.json&charset=utf-8&commitWithin=1000"
 ```
 
-#FAQ  
+# FAQ  
 
 Q: After update the document is not found  
 A: If updating use commitWithin=1000 to ensure that the document is then indexed
