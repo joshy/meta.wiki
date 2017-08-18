@@ -10,105 +10,14 @@ solr delete -c <core name>
 ```
 
 # Schema
-## Get field information
+Follow section in the README
+
+
+## Uploading JSON to Solr
 ```
-http://localhost:8983/solr/<core name>/schema/fields/StudyDate
+curl "http://localhost:8983/solr/pacs/update/json?stream.file=/Users/pacs/pacs_crawler/data/data-2017-01.json&charset=utf-8&commitWithin=1000"
 ```
 
-## Changing Schema
-### Add all fields
-```
-curl -X POST -H 'Content-type:application/json' --data-binary '{
-  "add-field":[{
-     "name":"AccessionNumber",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-  {
-     "name":"BodyPartExamined",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-  {
-     "name":"InstitutionName",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-  {
-     "name":"Modality",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-{
-     "name":"PatientBirthDate",
-     "multiValued":"false",
-     "type":"tlongs"},
-{
-     "name":"PatientID",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-{
-     "name":"PatientName",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-{
-     "name":"PatientSex",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-{
-     "name":"ReferringPhysicianName",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-{
-     "name":"SeriesDescription",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-{
-     "name":"SeriesInstanceUID",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-{
-     "name":"StudyDate",
-     "multiValued":"false",
-     "type":"tlongs" },
-{
-     "name":"StudyDescription",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-   {
-     "name":"StudyID",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-   { 
-     "name":"InstanceAvailability",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-   {
-     "name":"SeriesNumber",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
-   {
-     "name":"StudyInstanceUID",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true }]
-}' http://localhost:8983/solr/<schema>/schema
-```
-
-## Uploading CSV to Solr
-```
-curl "http://localhost:8983/solr/pacs/update/csv?stream.file=/Users/pacs/pacs_crawler/data/query2010.csv&separator=;&stream.contentType=text/plain;charset=utf-8"
-```
 #FAQ  
 
 Q: After update the document is not found  
