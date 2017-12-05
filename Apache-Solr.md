@@ -16,94 +16,107 @@ Add all fields
 curl -X POST -H 'Content-type:application/json' --data-binary '{
   "add-field":[{
      "name":"AccessionNumber",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
   {
      "name":"BodyPartExamined",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
   {
      "name":"InstitutionName",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
   {
      "name":"Modality",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
 {
      "name":"PatientBirthDate",
-     "multiValued":"false",
-     "type":"tlongs"},
+     "type":"plongs",
+     "multiValued":"false" },
 {
      "name":"PatientID",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
 {
      "name":"PatientName",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
 {
      "name":"PatientSex",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
 {
      "name":"ReferringPhysicianName",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
 {
      "name":"SeriesDescription",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
 {
      "name":"SeriesInstanceUID",
-     "type":"strings",
-     "multiValued":"false",
-     "docValues":true },
+     "type":"string",
+     "docValues":true,
+     "mapUniqueKeyOnly"=True },
 {
      "name":"StudyDate",
-     "multiValued":"false",
-     "type":"tlongs" },
+     "type":"plongs",
+     "multiValued":"false"
+     },
 {
      "name":"StudyDescription",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
-   {
+{
      "name":"StudyID",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
-   { 
+{ 
      "name":"InstanceAvailability",
-     "type":"strings",
-     "multiValued":"false",
+     "type":"string",
      "docValues":true },
-   {
+{
      "name":"SeriesNumber",
-     "type":"strings",
+     "type":"string",
+     "docValues":true },
+{
+     "name":"StudyInstanceUID",
+     "type":"string",
+     "docValues":true },
+{
+     "name":"SeriesDate",
+     "type":"plongs",
      "multiValued":"false",
      "docValues":true },
-   {
-     "name":"StudyInstanceUID",
-     "type":"strings",
+{
+     "name":"SeriesTime",
+     "type":"plongs",
      "multiValued":"false",
-     "docValues":true }]
-}' http://localhost:8983/solr/<schema>/schema
+     "docValues":true }
+     ]
+}' http://localhost:8983/solr/<core>/schema
 ```
 
 
 ## Uploading JSON to Solr
+In order to use curl, remote streaming needs to be enabled. Alternative is to use solr post tool.
+
+To enable streaming, run the following command:
 ```
-curl "http://localhost:8983/solr/pacs/update/json?stream.file=/Users/pacs/pacs_crawler/data/data-2017-01.json&charset=utf-8&commitWithin=1000"
+curl -d '
+{
+  "set-property" : {"requestDispatcher.requestParsers.enableRemoteStreaming":true}
+}
+' http://localhost:8983/solr/<core>/config -H 'Content-type:application/json'
+```
+
+To upload a single file run the following command:
+```
+curl "http://localhost:8983/solr/<core>/update/json"\
+"?stream.file=<path/data.json>"\
+"&charset=utf-8"\
+"&commitWithin=1000"
 ```
 
 # FAQ  
