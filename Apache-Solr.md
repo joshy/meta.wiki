@@ -118,6 +118,13 @@ curl "http://localhost:8983/solr/<core>/update/json"\
 "&charset=utf-8"\
 "&commitWithin=1000"
 ```
+# Purging the  Data
+
+To remove all the data from the core, use the following two commands:
+```
+curl http://localhost:8983/solr/<core>/update -H "Content-type: text/xml" --data-binary '<delete><query>*:*</query></delete>'
+curl http://localhost:8983/solr/<core>/update -H "Content-type: text/xml" --data-binary '<commit />'  
+```
 
 # FAQ  
 
