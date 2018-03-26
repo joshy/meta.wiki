@@ -61,7 +61,7 @@ vacuum = true
 die-on-term = true
 ```
 
-Add configuration to nginx
+Add configuration to nginx `/etc/nginx/sites-available` and link in `/etc/nginx/sites-enabled`
 ```
 server {
     listen 9000;
