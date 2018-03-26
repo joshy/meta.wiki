@@ -60,3 +60,16 @@ processes = 5
 vacuum = true
 die-on-term = true
 ```
+
+Add configuration to nginx
+```
+server {
+    listen 9000;
+    server_name 10.5.66.110;
+    location / {
+        include uwsgi_params;
+        uwsgi_pass unix:/var/www/repo/repo.sock;
+    }
+}
+
+```
