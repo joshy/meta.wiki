@@ -24,6 +24,12 @@ service solr status
 Location is /var/www/meta
 Systemd service is on `/etc/systemd/system/meta.service`
 
+## create a virtualenv for meta 
+```
+virtualenv --python /usr/bin/python3 /var/www/env
+```
+
+## uWSGI
 ```meta.service
 [Unit]
 Description=uWSGI instance to meta aka pacscrawler
@@ -61,6 +67,7 @@ vacuum = true
 die-on-term = true
 ```
 
+## NGINX
 Add configuration to nginx `/etc/nginx/sites-available` and link in `/etc/nginx/sites-enabled`
 ```
 server {
