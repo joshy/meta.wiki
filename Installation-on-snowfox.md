@@ -75,7 +75,7 @@ server {
     server_name 10.5.66.110;
     location / {
         include uwsgi_params;
-        uwsgi_pass unix:/var/www/repo/repo.sock;
+        uwsgi_pass unix:/var/www/meta/meta.sock;
     }
 }
 
