@@ -29,7 +29,7 @@ Systemd service is on `/etc/systemd/system/meta.service`
 virtualenv --python /usr/bin/python3 /var/www/env
 ```
 
-## uWSGI
+## systemd
 ```meta.service
 [Unit]
 Description=uWSGI instance to meta aka pacscrawler
@@ -49,7 +49,7 @@ After that it needs to be installed
 sudo systemctl start myproject
 sudo systemctl enable myproject
 ```
-
+## uWSGI
 
 uwsgi is running, config file is on `/etc/uwsgi/apps-available` with link to `/etc/uwsgi/apps-enabled`
 ```meta.ini
